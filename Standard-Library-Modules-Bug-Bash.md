@@ -14,7 +14,7 @@
    * The installer should eventually say "Visual Studio has been successfully installed. We recommend rebooting soon to clean up any remaining files."
 6. **Reboot.**
 
-## Clone and Build the STL
+## Clone the STL
 These are quick-start instructions for the bug bash, not meant for normal STL development.
 
 1. Install **[git][]**, if you haven't already.
@@ -35,15 +35,17 @@ These are quick-start instructions for the bug bash, not meant for normal STL de
    ```cmd
    git submodule update --init --progress boost-math
    ```
-7.
+
+## Build the STL
+1.
    ```cmd
    cmake -G Ninja -S . -B out\x64 -DBUILD_TESTING=OFF
    ```
-8.
+2.
    ```cmd
    ninja -C out\x64
    ```
-9.
+3.
    ```cmd
    out\x64\set_environment.bat
    ```
@@ -51,7 +53,6 @@ These are quick-start instructions for the bug bash, not meant for normal STL de
 After a successful build, `set_environment.bat` adds the freshly-built STL to the `INCLUDE` and `LIB` environment variables so it can be used.
 
 ## Build and Test the Modules
-
 1.
    ```cmd
    cl /EHsc /nologo /W4 /std:c++latest /MTd /Od /c stl\modules\std.ixx stl\modules\std.compat.ixx
@@ -65,7 +66,165 @@ After a successful build, `set_environment.bat` adds the freshly-built STL to th
    meow.exe
    ```
 
-:rotating_light: FIXME: Show meow.exe's output.
+## Expected Output
+<details>
+<summary>Click to expand expected output:</summary>
+
+```
+C:\GitHub>git clone https://github.com/StephanTLavavej/STL --branch bug-bash
+Cloning into 'STL'...
+remote: Enumerating objects: 21009, done.
+remote: Counting objects: 100% (558/558), done.
+remote: Compressing objects: 100% (242/242), done.
+remote: Total 21009 (delta 366), reused 451 (delta 314), pack-reused 20451
+Receiving objects: 100% (21009/21009), 15.61 MiB | 20.08 MiB/s, done.
+Resolving deltas: 100% (14484/14484), done.
+Updating files: 100% (2143/2143), done.
+
+C:\GitHub>cd STL
+
+C:\GitHub\STL>git submodule update --init --progress boost-math
+Submodule 'boost-math' (https://github.com/boostorg/math.git) registered for path 'boost-math'
+Cloning into 'C:/GitHub/STL/boost-math'...
+remote: Enumerating objects: 104107, done.
+remote: Counting objects: 100% (6758/6758), done.
+remote: Compressing objects: 100% (2336/2336), done.
+remote: Total 104107 (delta 4367), reused 6275 (delta 3979), pack-reused 97349
+Receiving objects: 100% (104107/104107), 179.86 MiB | 30.09 MiB/s, done.
+Resolving deltas: 100% (79338/79338), done.
+Submodule path 'boost-math': checked out '88c4b8d661dbe15be7317f04f1eccae0c9c39980'
+
+C:\GitHub\STL>cmake -G Ninja -S . -B out\x64 -DBUILD_TESTING=OFF
+-- The CXX compiler identification is MSVC 19.33.31627.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Preview/VC/Tools/MSVC/14.33.31627/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test WINDOWS_SDK_VERSION_CHECK
+-- Performing Test WINDOWS_SDK_VERSION_CHECK - Success
+-- The ASM_MASM compiler identification is MSVC
+-- Found assembler: C:/Program Files/Microsoft Visual Studio/2022/Preview/VC/Tools/MSVC/14.33.31627/bin/Hostx64/x64/ml64.exe
+-- Searching for VS clang-format
+-- Searching for VS clang-format - found
+-- Boost.Math: standalone mode ON
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/GitHub/STL/out/x64
+
+C:\GitHub\STL>ninja -C out\x64
+ninja: Entering directory `out\x64'
+[1/1014] Building ASM_MASM object stl\CMakeFiles\stl_alias_objects.dir\src\alias_init_once_begin_initialize.asm.obj
+Microsoft (R) Macro Assembler (x64) Version 14.33.31627.1
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+ Assembling: C:\GitHub\STL\stl\src\alias_init_once_begin_initialize.asm
+[2/1014] Building ASM_MASM object stl\CMakeFiles\stl_alias_objects.dir\src\alias_init_once_complete.asm.obj
+Microsoft (R) Macro Assembler (x64) Version 14.33.31627.1
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+ Assembling: C:\GitHub\STL\stl\src\alias_init_once_complete.asm
+[1014/1014] Linking CXX static library out\lib\amd64\libcpmtd0.lib
+
+C:\GitHub\STL>out\x64\set_environment.bat
+
+C:\GitHub\STL>cl /EHsc /nologo /W4 /std:c++latest /MTd /Od /c stl\modules\std.ixx stl\modules\std.compat.ixx
+std.ixx
+std.compat.ixx
+Generating Code...
+
+C:\GitHub\STL>cl /EHsc /nologo /W4 /std:c++latest /MTd /Od meow.cpp std.obj
+meow.cpp
+
+C:\GitHub\STL>meow.exe
+Hello, modules world!
+11 22 33
+Testing <algorithm>.
+Testing <any>.
+Testing <array>.
+Testing <atomic>.
+Testing <barrier>.
+Testing <bit>.
+Testing <bitset>.
+Testing <charconv>.
+Testing <chrono>.
+Testing <codecvt>.
+Testing <compare>.
+Testing <complex>.
+Testing <concepts>.
+Testing <condition_variable>.
+Testing <coroutine>.
+Testing <deque>.
+Testing <exception>.
+Testing <execution>.
+Testing <expected>.
+Testing <filesystem>.
+Testing <format>.
+Testing <forward_list>.
+Testing <fstream>.
+Testing <functional>.
+Testing <future>.
+Testing <initializer_list>.
+Testing <iomanip>.
+Testing <ios>.
+Testing <iosfwd>.
+Testing <iostream>.
+Cute fluffy kittens!
+Testing <istream>.
+Testing <iterator>.
+Testing <latch>.
+Testing <limits>.
+Testing <list>.
+Testing <locale>.
+Testing <map>.
+Testing <memory_resource>.
+Testing <memory>.
+Testing <mutex>.
+Testing <new>.
+Testing <numbers>.
+Testing <numeric>.
+Testing <optional>.
+Testing <ostream>.
+Testing <queue>.
+Testing <random>.
+Testing <ranges>.
+Testing <ratio>.
+Testing <regex>.
+Testing <scoped_allocator>.
+Testing <semaphore>.
+Testing <set>.
+Testing <shared_mutex>.
+Testing <source_location>.
+Testing <span>.
+Testing <spanstream>.
+Testing <sstream>.
+Testing <stack>.
+Testing <stacktrace>.
+meow+0x6184
+Testing <stdexcept>.
+Testing <stop_token>.
+Testing <streambuf>.
+Testing <string_view>.
+Testing <string>.
+Testing <strstream>.
+Testing <syncstream>.
+Kittens are cute and fluffy!
+Testing <system_error>.
+Testing <thread>.
+Testing <tuple>.
+Testing <type_traits>.
+Testing <typeindex>.
+Testing <typeinfo>.
+Testing <unordered_map>.
+Testing <unordered_set>.
+Testing <utility>.
+Testing <valarray>.
+Testing <variant>.
+Testing <vector>.
+Skipping <version> (nothing to do, macros unavailable).
+Done!
+```
+</details>
 
 [vs-preview]: https://visualstudio.microsoft.com/vs/preview/#download-preview
 [git]: https://git-scm.com/download/win
