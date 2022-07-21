@@ -244,6 +244,97 @@ Done!
 ```
 </details>
 
+# Classic Includes vs. Named Modules
+
+## Success
+Here's an example where they both work:
+
+```
+C:\GitHub\STL>type purr.cpp
+```
+```cpp
+#include <assert.h>
+
+#ifdef USE_CLASSIC_INCLUDES
+    #include <cstdio>
+    #include <vector>
+#else
+    import std;
+#endif
+
+int main() {
+#ifdef USE_CLASSIC_INCLUDES
+    std::puts("Classic includes.");
+#else
+    std::puts("Named modules.");
+#endif
+
+    std::vector<int> vec{11, 22, 33};
+    assert(vec[1] == 22);
+
+    std::printf("vec: ");
+    for (const auto& elem : vec) {
+        std::printf("%d ", elem);
+    }
+    std::printf("\n");
+}
+```
+```
+C:\GitHub\STL>cl /EHsc /nologo /W4 /std:c++latest /MTd /Od purr.cpp /DUSE_CLASSIC_INCLUDES && purr.exe
+purr.cpp
+Classic includes.
+vec: 11 22 33
+
+C:\GitHub\STL>cl /EHsc /nologo /W4 /std:c++latest /MTd /Od purr.cpp std.obj && purr.exe
+purr.cpp
+Named modules.
+vec: 11 22 33
+```
+
+## Failure
+Here's an example where classic includes work, but named modules emit a compiler error:
+
+```
+C:\GitHub\STL>type woof.cpp
+```
+```cpp
+#include <assert.h>
+
+#ifdef USE_CLASSIC_INCLUDES
+    #include <cerrno>
+    #include <cmath>
+    #include <cstdio>
+#else
+    import std;
+#endif
+
+int main() {
+#ifdef USE_CLASSIC_INCLUDES
+    std::puts("Classic includes.");
+#else
+    std::puts("Named modules.");
+#endif
+
+    const double dbl{std::sqrt(2.25)};
+    const int err{errno};
+    std::printf("dbl: %g\n", dbl);
+    std::printf("err: %d\n", err);
+}
+```
+```
+C:\GitHub\STL>cl /EHsc /nologo /W4 /std:c++latest /MTd /Od woof.cpp /DUSE_CLASSIC_INCLUDES && woof.exe
+woof.cpp
+Classic includes.
+dbl: 1.5
+err: 0
+
+C:\GitHub\STL>cl /EHsc /nologo /W4 /std:c++latest /MTd /Od woof.cpp std.obj && woof.exe
+woof.cpp
+woof.cpp(19): error C2065: 'errno': undeclared identifier
+```
+
+This happens to be by design (named modules don't emit macros). Aside from that, this would be a **perfect bug report** - it clearly shows that the code works with `#include` and fails with `import std;`. It also shows the entire code, command lines, and compiler output.
+
 [P2465R3]: https://wg21.link/P2465R3
 [N4910]: https://wg21.link/N4910
 [compiler-options]: https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options-listed-by-category?view=msvc-170
