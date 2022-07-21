@@ -66,6 +66,8 @@ After a successful build, `set_environment.bat` adds the freshly-built STL to th
    meow.exe
    ```
 
+Congratulations - you're now one of the first users of `import std;`! :tada: :smile_cat:
+
 ## Expected Output
 <details>
 <summary>Click to expand expected output:</summary>
