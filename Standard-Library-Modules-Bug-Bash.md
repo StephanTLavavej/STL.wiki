@@ -1,5 +1,8 @@
 # Overview
 
+## About
+I'm working on the Standard Library Modules feature. It's really exciting, as it'll make code faster to compile *and* simpler to write - you'll be able to `import std;` instead of including dozens of headers. I've already gone through over 145,000 lines of the STL's headers and manually added over 3,700 occurrences of `export`.
+
 ## Links
 * [P2465R3][] Standard Library Modules `std` and `std.compat`
   + This is the latest version of the proposal, which is scheduled for a formal vote on 2022-07-25.
