@@ -1,3 +1,12 @@
+# Overview
+
+## Links
+* [P2465R3][] Standard Library Modules `std` and `std.compat`
+  + This is the latest version of the proposal, which is scheduled for a formal vote on 2022-07-25.
+* [N4910][] C++ Working Draft
+  + This is the latest version of the C++23 Working Draft, released 2022-03-17.
+* [MSVC Compiler Options][compiler-options]
+
 # Getting Started
 
 ## Install VS Preview
@@ -227,5 +236,8 @@ Done!
 ```
 </details>
 
+[P2465R3]: https://wg21.link/P2465R3
+[N4910]: https://wg21.link/N4910
+[compiler-options]: https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options-listed-by-category?view=msvc-170
 [vs-preview]: https://visualstudio.microsoft.com/vs/preview/#download-preview
 [git]: https://git-scm.com/download/win
