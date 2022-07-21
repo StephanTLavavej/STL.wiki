@@ -20,9 +20,9 @@ These are quick-start instructions for the bug bash, not meant for normal STL de
 1. Install **[git][]**, if you haven't already.
    * If you're unfamiliar with the options, you can accept the defaults, although I have two recommendations:
      + Select a text editor you're comfortable with.
-     + Select "Checkout as-is, commit as-is" for line endings. (This doesn't matter for the STL repo, which enforces as-is behavior.)
-2. Open an "x64 Native Tools Command Prompt for VS 2022 Preview".
-3. Change to a working directory where you'd like to clone the STL. In this example, I'll use `C:\GitHub`.
+     + Select "Checkout as-is, commit as-is" for line endings.
+2. Open an **"x64 Native Tools Command Prompt for VS 2022 Preview"**.
+3. **Change to a working directory** where you'd like to clone the STL. In this example, I'll use `C:\GitHub`.
 4.
    ```cmd
    git clone https://github.com/StephanTLavavej/STL --branch bug-bash
