@@ -49,8 +49,7 @@ These are quick-start instructions for the bug bash, not meant for normal STL de
    ```cmd
    out\x64\set_environment.bat
    ```
-
-After a successful build, `set_environment.bat` adds the freshly-built STL to the `INCLUDE` and `LIB` environment variables so it can be used.
+   * After a successful build, `set_environment.bat` adds the freshly-built STL to the `INCLUDE` and `LIB` environment variables so it can be used.
 
 ## Build and Test the Modules
 1.
