@@ -6,6 +6,9 @@
 * [N4910][] C++ Working Draft
   + This is the latest version of the C++23 Working Draft, released 2022-03-17.
 * [MSVC Compiler Options][compiler-options]
+  + This explains `/MTd`, `/Od`, etc.
+* [microsoft/STL#1694][tracking-issue] Standard Library Header Units and Modules - tracking issue
+  + This records the many compiler bugs that I've encountered and reported while working on this feature.
 
 # Getting Started
 
@@ -239,5 +242,6 @@ Done!
 [P2465R3]: https://wg21.link/P2465R3
 [N4910]: https://wg21.link/N4910
 [compiler-options]: https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options-listed-by-category?view=msvc-170
+[tracking-issue]: https://github.com/microsoft/STL/issues/1694
 [vs-preview]: https://visualstudio.microsoft.com/vs/preview/#download-preview
 [git]: https://git-scm.com/download/win
