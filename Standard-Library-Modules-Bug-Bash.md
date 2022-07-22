@@ -362,6 +362,8 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 ## In Scope
 * Both `import std;` and `import std.compat;` should work.
 * The named modules should respect all compiler options and other settings that the classic headers respect, including the restoration of removed features. (This is the sole major exception to my otherwise strict policy that the `std` module should export only Standard names.)
+  + My examples depict static debug (`/MTd /Od`), but the other flavors are certainly within scope (e.g. dynamic release `/MD /O2`).
+  + Similarly, I've depicted building and testing x64 here, but x86 is also within scope, and so is ARM64.
 * If I mistakenly exported any other `_Ugly` identifiers (implicitly or explicitly), those are eligible for accepts-invalid bugs. The named modules should be strict about exporting only publicly-usable machinery.
 
 ## Scoring
