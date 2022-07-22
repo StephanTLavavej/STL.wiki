@@ -365,6 +365,7 @@ This happens to be by design (`errno` is a macro, and named modules don't emit m
   + My examples depict static debug (`/MTd /Od`), but the other flavors are certainly within scope (e.g. dynamic release `/MD /O2`).
   + Similarly, I've depicted building and testing x64 here, but x86 is also within scope, and so is ARM64.
 * If I mistakenly exported any other `_Ugly` identifiers (implicitly or explicitly), those are eligible for accepts-invalid bugs. The named modules should be strict about exporting only publicly-usable machinery.
+* You can add `/d1ifcInlineFunctions` when building the IFC to enable a work-in-progress implementation that addresses the previously mentioned limitation. This appears to work in my limited testing, and it will eventually become the shipping behavior, so I consider it to be in scope for testing.
 
 ## Scoring
 In addition to the satisfaction of helping to bring Standard Library Modules to the world :heart_eyes_cat:, I will award arbitrary internet points for fun.
