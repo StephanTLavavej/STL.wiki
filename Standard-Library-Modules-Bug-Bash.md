@@ -353,7 +353,7 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 * If you have questions, feel free to join the [STL's Discord server][discord] and ask in the `#modules` channel.
 
 ## Out of Scope
-* **Mixing named modules and classic includes.** This is a known problem that the compiler team is working on. For this bug bash, we're interested in only pure test cases for named modules with no classic includes, except that `<assert.h>` should be fine.
+* **Mixing named modules and classic includes.** This is a known problem that the compiler team is working on. For this bug bash, I'm interested in only pure test cases for named modules with no classic includes, except that `<assert.h>` should be fine.
 * **IntelliSense, CMake, MSBuild, etc.** This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines. The Clang toolset is not yet ready (but will eventually be supported as a first-class citizen).
 * [DevCom-1256361][devcom-1256361] "\[C++\]\[Modules\]\[GMF\] Named module leaks names from GMF" results in names being exported that shouldn't be. This is a known issue with no library workaround, so any accepts-invalid bugs that this causes are out of scope.
 * To deal with 2-arg vs. 3-arg `hypot()`, I had to `export` an `inline namespace` `std::_Binary_hypot`. This is the only `_Ugly` identifier that I had to `export`.
