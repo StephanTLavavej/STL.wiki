@@ -347,7 +347,7 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 * This bug bash will run for 2 weeks, ending at **11:59 PM Pacific Time on Friday, Aug 5, 2022**.
 * Everyone is eligible to report bugs.
 * Only bug reports properly submitted as GitHub issues here will be considered; I cannot accept reports through email, Twitter, Discord, etc.
-* Only arbitrary internet points will be awarded, plus the satisfaction of helping to bring Standard Library Modules to the world.
+* I will award arbitrary internet points, plus the satisfaction of helping to bring Standard Library Modules to the world. :smile_cat:
 * I reserve the right to change the rules at any time, for any reason.
 
 ## Out of Scope
