@@ -342,7 +342,7 @@ woof.cpp
 woof.cpp(19): error C2065: 'errno': undeclared identifier
 ```
 
-This happens to be by design (named modules don't emit macros). Aside from that, this would be a **perfect bug report** - it clearly shows that the code works with `#include` and fails with `import std;`. It also shows the entire code, command lines, and compiler output.
+This happens to be by design (`errno` is a macro, and named modules don't emit macros). Aside from that, this would be a **perfect bug report** - it clearly shows that the code works with `#include` and fails with `import std;`. It also shows the entire code, command lines, and compiler output.
 
 # Bug Bash Issues
 
