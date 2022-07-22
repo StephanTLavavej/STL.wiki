@@ -352,13 +352,6 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 * If you encounter unrelated issues with the STL, compiler, IDE, etc., please see [Reporting Issues][other-issues] in the official repo.
 * If you have questions, feel free to join the [STL's Discord server][discord] and ask in the `#modules` channel.
 
-## Other Rules
-* This bug bash will run for 2 weeks, ending at **11:59 PM Pacific Time on Friday, Aug 5, 2022**.
-* Everyone is eligible to report bugs.
-* Only bug reports properly submitted as GitHub issues here will be considered; I cannot accept reports through email, Twitter, Discord, etc.
-* I will award arbitrary internet points, plus the satisfaction of helping to bring Standard Library Modules to the world. :smile_cat:
-* I reserve the right to change the rules at any time, for any reason.
-
 ## Out of Scope
 * **Mixing named modules and classic includes.** This is a known problem that the compiler team is working on. For this bug bash, we're interested in only pure test cases for named modules with no classic includes, except that `<assert.h>` should be fine.
 * **IntelliSense, CMake, MSBuild, etc.** This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines. The Clang toolset is not yet ready (but will eventually be supported as a first-class citizen).
@@ -372,6 +365,15 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 * If I mistakenly exported any other `_Ugly` identifiers (implicitly or explicitly), those are eligible for accepts-invalid bugs. The named modules should be strict about exporting only publicly-usable machinery.
 
 ## Scoring
+In addition to the satisfaction of helping to bring Standard Library Modules to the world :heart_eyes_cat:, I will award arbitrary internet points for fun.
+
+* This bug bash will run for 2 weeks, ending at **11:59 PM Pacific Time on Friday, Aug 5, 2022**.
+* Everyone can report bugs.
+* Only bug reports properly submitted as GitHub issues here will be considered. (Accepting reports through other channels would be time-consuming.)
+* This bug bash is not an official Microsoft thing, it's just something I'm personally organizing as I work on getting this feature ready.
+
+Scoring system:
+
 * Valid code
   + Accepted
     - Behaves correctly: Yay!
