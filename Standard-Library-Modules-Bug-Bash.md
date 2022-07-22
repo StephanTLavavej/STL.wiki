@@ -335,9 +335,24 @@ woof.cpp(19): error C2065: 'errno': undeclared identifier
 
 This happens to be by design (named modules don't emit macros). Aside from that, this would be a **perfect bug report** - it clearly shows that the code works with `#include` and fails with `import std;`. It also shows the entire code, command lines, and compiler output.
 
+# Bug Bash Issues
+
+## Where to Report
+* Please report **bug bash issues** to my **personal fork**: [github.com/StephanTLavavej/STL/issues][stephan-issues]
+* Unlike the official repo, I am unable to accept pull requests to my personal fork (as the CLA Bot doesn't run here). Until this feature merges to official `main`, please submit issues only.
+* If you encounter unrelated issues with the STL, compiler, IDE, etc., please see [Reporting Issues][other-issues] in the official repo.
+* If you have questions, feel free to join the [STL's Discord server][discord] and ask in the `#modules` channel.
+
+## Other Rules
+* Mixing named modules and classic includes in the same translation unit is a known problem that the compiler team is working on. For this bug bash, we're interested in only pure test cases for named modules with no classic includes, except that `<assert.h>` should be fine.
+* This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines.
+
 [P2465R3]: https://wg21.link/P2465R3
 [N4910]: https://wg21.link/N4910
 [compiler-options]: https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options-listed-by-category?view=msvc-170
 [tracking-issue]: https://github.com/microsoft/STL/issues/1694
 [vs-preview]: https://visualstudio.microsoft.com/vs/preview/#download-preview
 [git]: https://git-scm.com/download/win
+[stephan-issues]: https://github.com/StephanTLavavej/STL/issues
+[other-issues]: https://github.com/microsoft/STL#reporting-issues
+[discord]: https://discord.gg/XWanNww
