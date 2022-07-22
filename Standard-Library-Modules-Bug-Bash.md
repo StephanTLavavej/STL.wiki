@@ -357,7 +357,7 @@ This happens to be by design (`errno` is a macro, and named modules don't emit m
 * **IntelliSense, CMake, MSBuild, etc.** This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines. The Clang toolset is not yet ready (but will eventually be supported as a first-class citizen).
 * [DevCom-1256361][devcom-1256361] "\[C++\]\[Modules\]\[GMF\] Named module leaks names from GMF" results in names being exported that shouldn't be. This is a known issue with no library workaround, so any accepts-invalid bugs that this causes are out of scope.
 * To deal with 2-arg vs. 3-arg `hypot()`, I had to `export` an `inline namespace` `std::_Binary_hypot`. This is the only `_Ugly` identifier that I had to `export`.
-* The compiler is still working on representing `inline` functions in the IFC. Until then, there will be a runtime performance difference between classic includes and named modules due to the ability to actually inline functions.
+* The compiler is still working on representing function bodies in the IFC. This doesn't affect correctness, but until this work is completed, there will be a runtime performance difference between classic includes and named modules due to the ability to inline function bodies at callsites.
 
 ## In Scope
 * Both `import std;` and `import std.compat;` should work.
