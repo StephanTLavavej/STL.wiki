@@ -349,8 +349,18 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 * Only bug reports properly submitted as GitHub issues here will be considered; I cannot accept reports through email, Twitter, Discord, etc.
 * Only arbitrary internet points will be awarded, plus the satisfaction of helping to bring Standard Library Modules to the world.
 * I reserve the right to change the rules at any time, for any reason.
-* Mixing named modules and classic includes in the same translation unit is a known problem that the compiler team is working on. For this bug bash, we're interested in only pure test cases for named modules with no classic includes, except that `<assert.h>` should be fine.
-* This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines.
+
+## Out of Scope
+* **Mixing named modules and classic includes.** This is a known problem that the compiler team is working on. For this bug bash, we're interested in only pure test cases for named modules with no classic includes, except that `<assert.h>` should be fine.
+* **IntelliSense, CMake, MSBuild, etc.** This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines. The Clang toolset is not yet ready (but will eventually be supported as a first-class citizen).
+* [DevCom-1256361][devcom-1256361] "\[C++\]\[Modules\]\[GMF\] Named module leaks names from GMF" results in names being exported that shouldn't be. This is a known issue with no library workaround, so any accepts-invalid bugs that this causes are out of scope.
+* To deal with 2-arg vs. 3-arg `hypot()`, I had to `export` an `inline namespace` `std::_Binary_hypot`. This is the only `_Ugly` identifier that I had to `export`.
+* The compiler is still working on representing `inline` functions in the IFC. Until then, there will be a runtime performance difference between classic includes and named modules due to the ability to actually inline functions.
+
+## In Scope
+* Both `import std;` and `import std.compat;` should work.
+* The named modules should respect all compiler options and other settings that the classic headers respect, including the restoration of removed features. (This is the sole major exception to my otherwise strict policy that the `std` module should export only Standard names.)
+* If I mistakenly exported any other `_Ugly` identifiers (implicitly or explicitly), those are eligible for accepts-invalid bugs. The named modules should be strict about exporting only publicly-usable machinery.
 
 ## Scoring
 * Valid code
@@ -383,3 +393,4 @@ Modifiers:
 [stephan-issues]: https://github.com/StephanTLavavej/STL/issues
 [other-issues]: https://github.com/microsoft/STL#reporting-issues
 [discord]: https://discord.gg/XWanNww
+[devcom-1256361]: https://developercommunity.visualstudio.com/t/1256361
