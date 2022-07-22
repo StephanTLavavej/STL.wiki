@@ -344,8 +344,15 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 * If you have questions, feel free to join the [STL's Discord server][discord] and ask in the `#modules` channel.
 
 ## Other Rules
+* This bug bash will run for 2 weeks, ending at **11:59 PM Pacific Time on Friday, Aug 5, 2022**.
+* Everyone is eligible to report bugs.
+* Only bug reports properly submitted as GitHub issues here will be considered; I cannot accept reports through email, Twitter, Discord, etc.
+* Only arbitrary internet points will be awarded, plus the satisfaction of helping to bring Standard Library Modules to the world.
+* I reserve the right to change the rules at any time, for any reason.
 * Mixing named modules and classic includes in the same translation unit is a known problem that the compiler team is working on. For this bug bash, we're interested in only pure test cases for named modules with no classic includes, except that `<assert.h>` should be fine.
 * This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines.
+
+## Scoring
 
 [P2465R3]: https://wg21.link/P2465R3
 [N4910]: https://wg21.link/N4910
