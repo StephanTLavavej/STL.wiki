@@ -353,6 +353,26 @@ This happens to be by design (named modules don't emit macros). Aside from that,
 * This bug bash is for the MSVC toolset only. IntelliSense, powered by the EDG compiler front-end, is actively working on module support but there are major known bugs. Similarly, build system support (CMake and MSBuild) is a work in progress, which is why these examples demonstrate individual command lines.
 
 ## Scoring
+* Valid code
+  + Accepted
+    - Behaves correctly: Yay!
+    - Behaves incorrectly: Silent-bad-codegen, 10 points.
+  + Rejected
+    - Ordinary compiler or linker error: Rejects-valid, 5 points.
+    - Internal compiler error: ICE-on-valid, 6 points.
+* Bogus code
+  + Accepted
+    - Accepts-invalid, 3 points.
+  + Rejected
+    - Correct error: Yay!
+    - Bogus error: Wrong-diagnostic, 1 point.
+    - Internal compiler error: ICE-on-invalid, 2 points.
+
+Modifiers:
+
+* **Double points** for library-only bugs (i.e. those where the compiler was working correctly).
+* **Normal points** (no penalties) for bugs which appeared to be unique, but which ultimately shared a root cause.
+* **Zero points** for duplicates of bug bash issues. Please check what's already been found.
 
 [P2465R3]: https://wg21.link/P2465R3
 [N4910]: https://wg21.link/N4910
