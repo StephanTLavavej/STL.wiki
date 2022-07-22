@@ -50,7 +50,7 @@ These are quick-start instructions for the bug bash, not meant for normal STL de
    ```
 6.
    ```cmd
-   git submodule update --init --progress boost-math
+   git submodule update --init --progress --depth=1 boost-math
    ```
 
 ## Build the STL
@@ -91,25 +91,34 @@ Congratulations - you're now one of the first users of `import std;`! :tada: :sm
 ```
 C:\GitHub>git clone https://github.com/StephanTLavavej/STL --branch bug-bash
 Cloning into 'STL'...
-remote: Enumerating objects: 21009, done.
-remote: Counting objects: 100% (558/558), done.
-remote: Compressing objects: 100% (242/242), done.
-remote: Total 21009 (delta 366), reused 451 (delta 314), pack-reused 20451
-Receiving objects: 100% (21009/21009), 15.61 MiB | 20.08 MiB/s, done.
-Resolving deltas: 100% (14484/14484), done.
+remote: Enumerating objects: 21015, done.
+remote: Counting objects: 100% (564/564), done.
+remote: Compressing objects: 100% (217/217), done.
+remote: Total 21015 (delta 366), reused 501 (delta 344), pack-reused 20451
+Receiving objects: 100% (21015/21015), 15.54 MiB | 18.72 MiB/s, done.
+Resolving deltas: 100% (14487/14487), done.
 Updating files: 100% (2143/2143), done.
 
 C:\GitHub>cd STL
 
-C:\GitHub\STL>git submodule update --init --progress boost-math
+C:\GitHub\STL>git submodule update --init --progress --depth=1 boost-math
 Submodule 'boost-math' (https://github.com/boostorg/math.git) registered for path 'boost-math'
 Cloning into 'C:/GitHub/STL/boost-math'...
-remote: Enumerating objects: 104107, done.
-remote: Counting objects: 100% (6758/6758), done.
-remote: Compressing objects: 100% (2336/2336), done.
-remote: Total 104107 (delta 4367), reused 6275 (delta 3979), pack-reused 97349
-Receiving objects: 100% (104107/104107), 179.86 MiB | 30.09 MiB/s, done.
-Resolving deltas: 100% (79338/79338), done.
+remote: Enumerating objects: 4450, done.
+remote: Counting objects: 100% (4450/4450), done.
+remote: Compressing objects: 100% (3213/3213), done.
+remote: Total 4450 (delta 2370), reused 2331 (delta 1204), pack-reused 0
+Receiving objects: 100% (4450/4450), 25.33 MiB | 25.53 MiB/s, done.
+Resolving deltas: 100% (2370/2370), done.
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+remote: Enumerating objects: 2118, done.
+remote: Counting objects: 100% (2118/2118), done.
+remote: Compressing objects: 100% (977/977), done.
+remote: Total 1120 (delta 993), reused 206 (delta 133), pack-reused 0
+Receiving objects: 100% (1120/1120), 2.77 MiB | 8.66 MiB/s, done.
+Resolving deltas: 100% (993/993), completed with 846 local objects.
+From https://github.com/boostorg/math
+ * branch            88c4b8d661dbe15be7317f04f1eccae0c9c39980 -> FETCH_HEAD
 Submodule path 'boost-math': checked out '88c4b8d661dbe15be7317f04f1eccae0c9c39980'
 
 C:\GitHub\STL>cmake -G Ninja -S . -B out\x64 -DBUILD_TESTING=OFF
