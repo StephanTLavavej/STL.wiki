@@ -397,6 +397,9 @@ Modifiers:
 * **Normal points** (no penalties) for bugs which appeared to be unique, but which ultimately shared a root cause.
 * **Zero points** for duplicates of bug bash issues. Please check what's already been found.
 
+## Hints
+I don't know where the bugs are, or I'd have fixed/reported/worked around them already. :joy_cat: However, I'd recommend exploring areas where the STL has separately compiled components (i.e. the stuff in `stl/src` like iostreams, multithreading, filesystems, etc.), as getting the named module to work with the STL's DLL, import LIB, and static LIB (which are built as classic non-modularized C++) has been especially challenging. (I need `extern "C"` and `extern "C++"` in various places to make this work.)
+
 [P2465R3]: https://wg21.link/P2465R3
 [N4910]: https://wg21.link/N4910
 [compiler-options]: https://docs.microsoft.com/en-us/cpp/build/reference/compiler-options-listed-by-category?view=msvc-170
