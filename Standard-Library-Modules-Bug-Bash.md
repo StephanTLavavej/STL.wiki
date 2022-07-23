@@ -253,6 +253,24 @@ Done!
 ```
 </details>
 
+## Building in a Different Directory
+
+When consuming the `std` named module, the compiler needs `std.ifc` and the linker needs `std.obj`. In the example above, I explicitly mentioned `std.obj`, but I didn't explicitly mention `std.ifc`. It worked because `std.ifc` was built in the local directory.
+
+If you're building in a different directory (e.g. a larger project), you'll need to tell the compiler where to find `std.ifc`. The compiler option for that is [`/reference`][reference]. Both `/reference LOCATION_OF\std.ifc` and `/reference std=LOCATION_OF\std.ifc` will work; as the documentation explains, the form that mentions `std=` will be slightly faster as it tells the compiler what the module name is (otherwise, the compiler has to open the IFC file to discover that).
+
+Here's an example where I created a subdirectory `ELSEWHERE`, and compiled using the files in the parent directory:
+
+```
+C:\GitHub\STL\ELSEWHERE>cl /EHsc /nologo /W4 /std:c++latest /reference ..\std.ifc /MTd /Od ..\meow.cpp ..\std.obj
+meow.cpp
+
+C:\GitHub\STL\ELSEWHERE>cl /EHsc /nologo /W4 /std:c++latest /reference std=..\std.ifc /MTd /Od ..\meow.cpp ..\std.obj
+meow.cpp
+
+C:\GitHub\STL\ELSEWHERE>
+```
+
 # Classic Includes vs. Named Modules
 
 ## Success
@@ -412,3 +430,4 @@ I don't know where the bugs are, or I'd have fixed/reported/worked around them a
 [discord]: https://discord.gg/XWanNww
 [devcom-1256361]: https://developercommunity.visualstudio.com/t/1256361
 [zc-inline]: https://docs.microsoft.com/en-us/cpp/build/reference/zc-inline-remove-unreferenced-comdat?view=msvc-170
+[reference]: https://docs.microsoft.com/en-us/cpp/build/reference/module-reference?view=msvc-170
