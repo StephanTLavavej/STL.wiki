@@ -7,7 +7,7 @@ That's where this bug bash comes in. I want Standard Library Modules to ship wit
 
 ## Links
 * [P2465R3][] Standard Library Modules `std` and `std.compat`
-  + This is the latest version of the proposal, which is scheduled for a formal vote on 2022-07-25.
+  + This is the latest version of the proposal, which was accepted on 2022-07-25.
 * [N4910][] C++ Working Draft
   + This is the latest version of the C++23 Working Draft, released 2022-03-17.
 * [MSVC Compiler Options][compiler-options]
