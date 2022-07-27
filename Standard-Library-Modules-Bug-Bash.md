@@ -400,6 +400,7 @@ Scoring system:
     - Behaves correctly: Yay!
     - Behaves incorrectly: Silent-bad-codegen, 10 points.
   + Rejected
+    - Spurious warning: Warning-on-valid, 2 points.
     - Ordinary compiler or linker error: Rejects-valid, 5 points.
     - Internal compiler error: ICE-on-valid, 7 points.
 * Bogus code
