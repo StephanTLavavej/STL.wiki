@@ -19,7 +19,7 @@ That's where this bug bash comes in. I want Standard Library Modules to ship wit
 
 ## Install VS Preview
 1. Install the latest **[VS Community 2022 Preview][vs-preview]**.
-   * You *must* use the latest Preview (currently 17.3 Preview 4), which contains important compiler bugfixes. The latest production version (currently 17.2) will *not* work for this bug bash.
+   * You *must* use the latest Preview (currently 17.3 Preview 5), which contains important compiler bugfixes. The latest production version (currently 17.2) will *not* work for this bug bash.
    * The edition doesn't matter, if you happen to already have Professional or Enterprise installed.
 2. The VS Installer will display the Workloads tab. Scroll down and **select "Desktop development with C++"**.
 3. In the "Installation details" pane to the right, **deselect the Windows 10 SDK (10.0.19041.0)**.
