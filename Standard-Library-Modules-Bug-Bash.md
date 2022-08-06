@@ -1,3 +1,21 @@
+# Results
+
+The bug bash is finished! Thanks to everyone who tried out the branch and reported issues. Here are the final scores:
+
+Contributor          | Points
+---------------------|----------
+[@StephanTLavavej][] | 37 points
+[@nico-engels][]     | 15 points
+[@JMazurkiewicz][]   | 14 points
+[@cpplearner][]      | 7 points
+[@xiaosa-zhz][]      | 5 points
+
+[@StephanTLavavej]: https://github.com/StephanTLavavej
+[@nico-engels]: https://github.com/nico-engels
+[@JMazurkiewicz]: https://github.com/JMazurkiewicz
+[@cpplearner]: https://github.com/cpplearner
+[@xiaosa-zhz]: https://github.com/xiaosa-zhz
+
 # Overview
 
 ## About
