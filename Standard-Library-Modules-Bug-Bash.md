@@ -1,5 +1,7 @@
 # Results
 
+## Scores
+
 The bug bash is finished! Thanks to everyone who tried out the branch and reported issues. Here are the final scores:
 
 Contributor          | Points
@@ -15,6 +17,14 @@ Contributor          | Points
 [@JMazurkiewicz]: https://github.com/JMazurkiewicz
 [@cpplearner]: https://github.com/cpplearner
 [@xiaosa-zhz]: https://github.com/xiaosa-zhz
+
+## The Saga Continues...
+
+I'll still accept bug reports, so I've preserved the instructions below. Updates:
+
+* Please use the `import-std` branch, not the `bug-bash` branch.
+* The `import-std` branch provides no guarantees of stability - as I work, I'll be rebasing it and changing commits.
+* The arbitrary internet points are frozen - bug reports are now for the good of the C++ ecosystem. :smile_cat:
 
 # Overview
 
@@ -60,7 +70,7 @@ These are quick-start instructions for the bug bash, not meant for normal STL de
 3. **Change to a working directory** where you'd like to clone the STL. In this example, I'll use `C:\GitHub`.
 4.
    ```cmd
-   git clone https://github.com/StephanTLavavej/STL --branch bug-bash
+   git clone https://github.com/StephanTLavavej/STL --branch import-std
    ```
 5.
    ```cmd
@@ -107,7 +117,7 @@ Congratulations - you're now one of the first users of `import std;`! :tada: :sm
 <summary>Click to expand expected output:</summary>
 
 ```
-C:\GitHub>git clone https://github.com/StephanTLavavej/STL --branch bug-bash
+C:\GitHub>git clone https://github.com/StephanTLavavej/STL --branch import-std
 Cloning into 'STL'...
 remote: Enumerating objects: 21015, done.
 remote: Counting objects: 100% (564/564), done.
