@@ -1,3 +1,7 @@
+# :warning: Outdated!
+
+This page is outdated now that the Standard Library Modules have been merged into microsoft/STL `main`.
+
 # Results
 
 ## Scores
